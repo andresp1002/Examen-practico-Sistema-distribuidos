@@ -1,0 +1,29 @@
+1. Crear Entorno Virtual
+python -m venv venv
+venv\Scripts\activate
+
+2. Instalar Dependencias
+pip install -r requirements.txt
+
+3.  Ejecución del Proyecto
+cd part1-processes-threads
+python task_processor.py 
+
+4.  Iniciar Docker
+docker-compose up -d
+
+5. Verificar que MongoDB esté corriendo
+docker ps
+
+6. Ejecutar el script
+cd part2-distributed-storage
+python storage_system.py
+
+7. Verificar Conectividad
+# Conectar a MongoDB desde terminal
+docker exec -it mongo_node1 mongosh
+
+# Dentro de mongosh:
+use distributed_db
+db.documents.count()
+db.documents.find().pretty()

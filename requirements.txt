@@ -1,0 +1,9 @@
+# Examen Práctico - Sistemas Distribuidos
+# Dependencias de Python
+
+# Base
+pymongo==4.6.0
+
+# Opcional para análisis y visualización
+# matplotlib==3.8.0
+# pandas==2.1.0

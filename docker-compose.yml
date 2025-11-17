@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # Primer nodo MongoDB
+  mongo1:
+    image: mongo:latest
+    container_name: mongo_node1
+    ports:
+      - "27017:27017"  # 📍 Puerto para conectar desde Python
+    networks:
+      - mongo-network
+    volumes:
+      - mongo1_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Segundo nodo MongoDB
+  mongo2:
+    image: mongo:latest
+    container_name: mongo_node2
+    ports:
+      - "27018:27017"  # 📍 Puerto diferente para el segundo nodo
+    networks:
+      - mongo-network
+    volumes:
+      - mongo2_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+# Volúmenes para persistencia de datos
+volumes:
+  mongo1_data:
+    driver: local
+  mongo2_data:
+    driver: local
+
+# Red compartida para comunicación entre contenedores
+networks:
+  mongo-network:
+    driver: bridge
